@@ -246,6 +246,7 @@ void WfpAddIpBlock(ULONG ipAddr) {
     cond.conditionValue.type = FWP_V4_ADDR_MASK;
     
     FWP_V4_ADDR_AND_MASK addrMask = {0};
+    // Convert network byte order to host byte order
     addrMask.addr = ntohl(ipAddr);
     addrMask.mask = 0xFFFFFFFF;
     cond.conditionValue.v4AddrMask = &addrMask;
