@@ -52,7 +52,7 @@ def reset_hklm():
         info += b'\x00' * 32
         winreg.SetValueEx(registry_key, 'DefaultConnectionSettings', 0, winreg.REG_BINARY, info)
         winreg.CloseKey(registry_key)
-        print("[OK] HKLM DefaultConnectionSettings reset")
+print("[OK] HKLM settings reset")
     except Exception as e:
         print(f"[FAIL] HKLM: {e}")
 
